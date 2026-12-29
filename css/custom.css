@@ -1,3 +1,7 @@
+:root {
+  --site-accent: #e74c3c;
+}
+
 /* Move down content because we have a fixed navbar that is 50px tall */
 body {
   padding-top: 50px;
@@ -44,7 +48,7 @@ ul.nav {
 }
 
 .homepage hr {
-	border-color: #e74c3c;
+	border-color: var(--site-accent);
 	width: 160px;
 	margin-top: 15px;
 }

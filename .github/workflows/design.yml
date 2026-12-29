@@ -1,0 +1,21 @@
+name: Design checks
+on:
+  pull_request:
+    paths: ['css/**', '.github/design*', '.github/workflows/design.yml']
+  push:
+    branches: [master]
+    paths: ['css/**', '.github/design*', '.github/workflows/design.yml']
+permissions:
+  contents: read
+concurrency:
+  group: design-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  design:
+    runs-on: ubuntu-slim
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: python3 .github/design.py
